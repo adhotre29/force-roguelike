@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+body { background: #0b0f14; color: #e5e7eb; font-family: ui-sans-serif, system-ui, sans-serif; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.45; }
+
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-7px)} 75%{transform:translateX(7px)} }
+@keyframes shatter { 0%{opacity:1; transform:scale(1)} 100%{opacity:0; transform:scale(1.25) rotate(3deg)} }
+@keyframes charge { 0%{box-shadow:0 0 0 0 rgba(239,68,68,.0)} 100%{box-shadow:0 0 22px 4px rgba(239,68,68,.55)} }
+.fx-shake { animation: shake .35s ease-in-out 2; }
+.fx-shatter { animation: shatter .7s ease-out forwards; }
+.fx-charge { animation: charge .45s ease-in-out infinite alternate; }
+.hp-bar { transition: width .6s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .fx-shake, .fx-shatter, .fx-charge { animation: none; }
+  .hp-bar { transition: none; }
+}
